@@ -7,7 +7,7 @@ phone.
 
 ## Download
 
-**[Download Downloadgram 1.0.0 for Android](https://drive.google.com/file/d/1SDJXtlDiPg0QCf9I3CBP8FkYPrCBYNuQ/view?usp=sharing)** (33 MB)
+**[Download Downloadgram 1.0.1 for Android](https://drive.google.com/file/d/1SDJXtlDiPg0QCf9I3CBP8FkYPrCBYNuQ/view?usp=sharing)** (33 MB)
 
 To install the app:
 
@@ -19,7 +19,7 @@ To install the app:
 Android 10 or newer is recommended.
 
 To check that your download is the original file, compare its SHA-256:
-`be4c7d173f6a42e93d4073af1af811c218cc18a7600cec60ae7488f6fb7482e2`
+`53f7656179f6e09d1d29866e9e690439dce1b5c308c641e4cde3a840fdfcb4d7`
 
 ## How to use it
 
@@ -28,7 +28,8 @@ To check that your download is the original file, compare its SHA-256:
 3. Tap the download button on the ones you want, or **Save all**.
 
 Files are saved in `Download/Downloadgram`, and you can view them in the app's
-**Gallery** tab.
+**Gallery** tab. If you reinstall the app, tap **Show earlier downloads** there to
+see the files you saved before.
 
 ## Logging in
 
@@ -72,7 +73,7 @@ lib/
   services/        Instagram requests, page parsing, login session, saving, gallery, sharing
   providers/       App state (Riverpod)
   screens/         Home (download and gallery tabs), media viewer, login
-  widgets/         Glass surface, tab bar, message card, media tile
+  widgets/         Glass surface, tab bar, message card, dialog, media tile
 ```
 
 ### How it works

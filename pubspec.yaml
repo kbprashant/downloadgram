@@ -1,7 +1,7 @@
 name: downloadgram
 description: "Save Instagram reels, photos, carousels and stories to your gallery."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.13.4

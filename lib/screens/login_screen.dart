@@ -4,6 +4,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../providers/providers.dart';
 import '../services/instagram_api.dart';
+import '../widgets/confirm_dialog.dart';
 
 /// Shows Instagram's own login page. Closes with `true` after a login.
 class LoginScreen extends ConsumerStatefulWidget {
@@ -11,30 +12,17 @@ class LoginScreen extends ConsumerStatefulWidget {
 
   /// Explains the risks first, then opens the login page.
   static Future<bool> open(BuildContext context) async {
-    final accepted = await showCupertinoDialog<bool>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Log in to Instagram'),
-        content: const Text(
+    final accepted = await confirm(
+      context,
+      title: 'Log in to Instagram',
+      text:
           'You log in on Instagram\'s own page. This app never sees your '
           'password, and your session stays encrypted on this phone.\n\n'
           'Instagram does not allow automated downloads and may restrict '
           'accounts that use them. Only save media you have permission to keep.',
-        ),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          CupertinoDialogAction(
-            isDefaultAction: true,
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Continue'),
-          ),
-        ],
-      ),
+      action: 'Continue',
     );
-    if (accepted != true || !context.mounted) return false;
+    if (!accepted || !context.mounted) return false;
 
     return await Navigator.push<bool>(
           context,

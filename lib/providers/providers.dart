@@ -23,6 +23,7 @@ final mediaSaverProvider = Provider(
   (ref) => MediaSaver(ref.watch(httpClientProvider)),
 );
 final sessionStoreProvider = Provider((ref) => SessionStore());
+final galleryStoreProvider = Provider((ref) => GalleryStore());
 
 // Login session: the cookies, or null when logged out
 
@@ -87,7 +88,13 @@ class PostNotifier extends Notifier<AsyncValue<MediaPost?>> {
 // Saved media, read again each time the gallery is opened
 
 final galleryProvider = FutureProvider.autoDispose<List<AssetEntity>>(
-  (ref) => GalleryStore().load(),
+  (ref) => ref.watch(galleryStoreProvider).load(),
+  retry: (_, _) => null,
+);
+
+/// Whether files from before a reinstall are visible too.
+final galleryAccessProvider = FutureProvider.autoDispose<bool>(
+  (ref) => ref.watch(galleryStoreProvider).hasFullAccess(),
   retry: (_, _) => null,
 );
 

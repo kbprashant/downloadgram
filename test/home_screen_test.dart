@@ -2,6 +2,7 @@ import 'package:downloadgram/main.dart';
 import 'package:downloadgram/models/instagram_link.dart';
 import 'package:downloadgram/models/media_post.dart';
 import 'package:downloadgram/providers/providers.dart';
+import 'package:downloadgram/services/gallery_store.dart';
 import 'package:downloadgram/services/instagram_api.dart';
 import 'package:downloadgram/services/media_saver.dart';
 import 'package:downloadgram/services/session_store.dart';
@@ -57,15 +58,37 @@ class _LoggedOutStore implements SessionStore {
   Future<void> clear() async {}
 }
 
+class _FakeGallery implements GalleryStore {
+  var media = <AssetEntity>[];
+  var earlierMedia = <AssetEntity>[];
+  var hasAccess = true;
+
+  @override
+  Future<List<AssetEntity>> load() async => [
+    ...media,
+    if (hasAccess) ...earlierMedia,
+  ];
+
+  @override
+  Future<bool> hasFullAccess() async => hasAccess;
+
+  @override
+  Future<bool> requestAccess() async => hasAccess = true;
+
+  @override
+  Future<void> openSettings() async {}
+}
+
 void main() {
   final saver = _FakeSaver();
-  var gallery = <AssetEntity>[];
+  var gallery = _FakeGallery();
 
   /// Stands in for MainActivity.kt.
   String? sharedText;
   setUp(() {
     sharedText = null;
     saver.saved.clear();
+    gallery = _FakeGallery();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
           const MethodChannel('app.downloadgram/links'),
@@ -80,7 +103,7 @@ void main() {
           instagramApiProvider.overrideWithValue(_FakeApi()),
           mediaSaverProvider.overrideWithValue(saver),
           sessionStoreProvider.overrideWithValue(_LoggedOutStore()),
-          galleryProvider.overrideWith((_) async => gallery),
+          galleryStoreProvider.overrideWithValue(gallery),
         ],
         child: const DownloadgramApp(),
       ),
@@ -163,7 +186,7 @@ void main() {
 
     await tester.tap(find.text('Download'));
     await tester.pumpAndSettle();
-    gallery = [
+    gallery.media = [
       AssetEntity(id: '1', typeInt: 1, width: 10, height: 10),
       AssetEntity(id: '2', typeInt: 2, width: 10, height: 10),
     ];
@@ -171,5 +194,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Saved photo'), findsOneWidget);
     expect(find.bySemanticsLabel('Saved video'), findsOneWidget);
+  });
+
+  testWidgets('shows downloads from before a reinstall', (tester) async {
+    gallery
+      ..hasAccess = false
+      ..earlierMedia = [
+        AssetEntity(id: '1', typeInt: 1, width: 10, height: 10),
+      ];
+    await openApp(tester);
+    await tester.tap(find.text('Gallery'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing saved yet'), findsOneWidget);
+
+    await tester.tap(find.text('Show earlier downloads'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Saved photo'), findsOneWidget);
+    expect(find.text('Show earlier downloads'), findsNothing);
   });
 }

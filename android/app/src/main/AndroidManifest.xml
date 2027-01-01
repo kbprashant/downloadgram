@@ -5,6 +5,13 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28"/>
 
+    <!-- Optional: asked for only when the user wants to see files that were
+         saved before the app was reinstalled. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission
+        android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
+
     <!-- Backups are off so the login session never leaves this phone. -->
     <application
         android:allowBackup="false"

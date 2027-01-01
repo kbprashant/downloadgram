@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/providers.dart';
 import '../services/link_receiver.dart';
 import '../theme.dart';
+import '../widgets/confirm_dialog.dart';
 import '../widgets/glass.dart';
 import '../widgets/glass_tab_bar.dart';
 import 'download_tab.dart';
@@ -175,27 +176,14 @@ class _TopBar extends ConsumerWidget {
     );
   }
 
-  void _confirmLogOut(BuildContext context, WidgetRef ref) {
-    showCupertinoDialog<void>(
-      context: context,
-      builder: (context) => CupertinoAlertDialog(
-        title: const Text('Log out?'),
-        content: const Text('This removes your Instagram session from here.'),
-        actions: [
-          CupertinoDialogAction(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          CupertinoDialogAction(
-            isDestructiveAction: true,
-            onPressed: () {
-              ref.read(sessionProvider.notifier).logOut();
-              Navigator.pop(context);
-            },
-            child: const Text('Log out'),
-          ),
-        ],
-      ),
+  Future<void> _confirmLogOut(BuildContext context, WidgetRef ref) async {
+    final accepted = await confirm(
+      context,
+      title: 'Log out?',
+      text: 'This removes your Instagram session from this phone.',
+      action: 'Log out',
+      isDestructive: true,
     );
+    if (accepted) await ref.read(sessionProvider.notifier).logOut();
   }
 }

@@ -5,6 +5,7 @@ import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 
 import '../providers/providers.dart';
 import '../theme.dart';
+import '../widgets/confirm_dialog.dart';
 import '../widgets/message_card.dart';
 import 'viewer_screen.dart';
 
@@ -19,31 +20,88 @@ class GalleryTab extends ConsumerWidget {
     if (media == null && gallery.isLoading) {
       return const Center(child: CupertinoActivityIndicator(radius: 16));
     }
+    final earlierButton = ref.watch(galleryAccessProvider).value == false
+        ? const _EarlierDownloadsButton()
+        : null;
     if (media == null || media.isEmpty) {
-      return const MessageCard(
+      return MessageCard(
         icon: CupertinoIcons.photo_on_rectangle,
         title: 'Nothing saved yet',
         text: 'Photos and videos you download will appear here.',
+        action: earlierButton,
       );
     }
 
     final safeArea = MediaQuery.paddingOf(context);
-    return GridView.builder(
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.medium,
-        safeArea.top + AppLayout.topBar,
-        AppSpacing.medium,
-        safeArea.bottom + AppLayout.tabBar,
-      ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        mainAxisSpacing: AppSpacing.small,
-        crossAxisSpacing: AppSpacing.small,
-      ),
-      itemCount: media.length,
-      itemBuilder: (_, index) => _GalleryTile(media[index]),
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.medium,
+            safeArea.top + AppLayout.topBar,
+            AppSpacing.medium,
+            AppSpacing.small,
+          ),
+          sliver: SliverGrid.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: AppSpacing.small,
+              crossAxisSpacing: AppSpacing.small,
+            ),
+            itemCount: media.length,
+            itemBuilder: (_, index) => _GalleryTile(media[index]),
+          ),
+        ),
+        SliverPadding(
+          padding: EdgeInsets.only(bottom: safeArea.bottom + AppLayout.tabBar),
+          sliver: SliverToBoxAdapter(child: earlierButton),
+        ),
+      ],
     );
   }
+}
+
+/// Asks for access to files that were saved before the app was reinstalled.
+class _EarlierDownloadsButton extends ConsumerWidget {
+  const _EarlierDownloadsButton();
+
+  Future<void> _showEarlier(BuildContext context, WidgetRef ref) async {
+    final accepted = await confirm(
+      context,
+      title: 'Show earlier downloads',
+      text:
+          'If you reinstalled the app, Android needs your permission to show '
+          'files you saved before. Choose "Allow all" on the next screen.\n\n'
+          'The app only shows the Download/Downloadgram folder.',
+      action: 'Continue',
+    );
+    if (!accepted) return;
+
+    final store = ref.read(galleryStoreProvider);
+    final isGranted = await store.requestAccess();
+    if (!context.mounted) return;
+    ref
+      ..invalidate(galleryAccessProvider)
+      ..invalidate(galleryProvider);
+    if (isGranted) return;
+
+    // Android stops showing its question after it has been refused twice.
+    final wantsSettings = await confirm(
+      context,
+      title: 'Access not allowed',
+      text:
+          'To show earlier downloads, open Settings and allow access to all '
+          'photos and videos.',
+      action: 'Open Settings',
+    );
+    if (wantsSettings) await store.openSettings();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => CupertinoButton(
+    onPressed: () => _showEarlier(context, ref),
+    child: const Text('Show earlier downloads'),
+  );
 }
 
 class _GalleryTile extends StatelessWidget {
