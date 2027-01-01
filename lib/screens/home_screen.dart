@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../providers/providers.dart';
 import '../services/link_receiver.dart';
@@ -151,12 +152,17 @@ class _TopBar extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(
-                    'Downloadgram',
-                    style: CupertinoTheme.of(context)
-                        .textTheme
-                        .navTitleTextStyle
-                        .copyWith(fontSize: 20),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: SvgPicture.asset(
+                      'assets/wordmark.svg',
+                      height: 30,
+                      semanticsLabel: 'Downloadgram',
+                      colorFilter: ColorFilter.mode(
+                        CupertinoColors.label.resolveFrom(context),
+                        BlendMode.srcIn,
+                      ),
+                    ),
                   ),
                 ),
                 CupertinoButton(

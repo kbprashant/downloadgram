@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2 641 112" fill="none" stroke="#000" stroke-width="9.5" stroke-linejoin="miter">
+  <!-- D -->
+  <path d="M10 75V15H26A30 30 0 0 1 26 75Z"/>
+  <!-- o -->
+  <circle cx="91" cy="55" r="20"/>
+  <!-- w -->
+  <path d="M126 30V61A13.5 13.5 0 0 0 153 61V36M153 61A13.5 13.5 0 0 0 180 61V30"/>
+  <!-- n flowing into l -->
+  <path d="M197 80V30M197 51A15 15 0 0 1 227 51V64C227 78 240 78 247 66C255 52 262 36 262 23C262 9 247 9 247 26V64C247 72 251 75 259 75"/>
+  <!-- o -->
+  <circle cx="291" cy="55" r="20"/>
+  <!-- a -->
+  <circle cx="343" cy="55" r="20"/>
+  <path d="M363 30V80"/>
+  <!-- d -->
+  <circle cx="400" cy="55" r="20"/>
+  <path d="M420 8V80"/>
+  <!-- g flowing into r -->
+  <circle cx="457" cy="55" r="20"/>
+  <path d="M477 30V88C477 110 443 110 443 97C443 87 469 87 486 77C499 69 506 54 506 30"/>
+  <!-- r flowing into a -->
+  <path d="M506 30V80M506 53C506 41 514 35 526 35H549"/>
+  <circle cx="549" cy="55" r="20"/>
+  <path d="M569 30V80"/>
+  <!-- m -->
+  <path d="M587 80V30M587 50A13 13 0 0 1 613 50V80M613 50A13 13 0 0 1 639 50V80"/>
+</svg>
