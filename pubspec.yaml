@@ -1,0 +1,30 @@
+name: downloadgram
+description: "Save Instagram reels, photos, carousels and stories to your gallery."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  collection: ^1.19.1
+  cupertino_icons: ^2.0.0
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+  gal: ^3.0.2
+  http: ^1.7.0
+  path_provider: ^2.1.7
+  photo_manager: ^3.13.0
+  photo_manager_image_provider: ^2.2.0
+  video_player: ^2.14.1
+  webview_flutter: ^4.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
