@@ -7,15 +7,19 @@ phone.
 
 ## Download
 
-The download link will be added here soon.
+**[Download Downloadgram 1.0.0 for Android](https://drive.google.com/file/d/1SDJXtlDiPg0QCf9I3CBP8FkYPrCBYNuQ/view?usp=sharing)** (33 MB)
 
 To install the app:
 
-1. Open the APK file on your phone.
+1. Download the APK file and open it on your phone. Google Drive may say that it
+   cannot scan the file for viruses.
 2. If Android asks, allow your browser or file manager to install apps.
 3. Tap **Install**.
 
 Android 10 or newer is recommended.
+
+To check that your download is the original file, compare its SHA-256:
+`be4c7d173f6a42e93d4073af1af811c218cc18a7600cec60ae7488f6fb7482e2`
 
 ## How to use it
 
