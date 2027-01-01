@@ -7,7 +7,7 @@ phone.
 
 ## Download
 
-**[Download Downloadgram 1.0.2 for Android](https://drive.google.com/file/d/1SDJXtlDiPg0QCf9I3CBP8FkYPrCBYNuQ/view?usp=sharing)** (34 MB)
+**[Download Downloadgram 1.0.3 for Android](https://drive.google.com/file/d/1SDJXtlDiPg0QCf9I3CBP8FkYPrCBYNuQ/view?usp=sharing)** (34 MB)
 
 To install the app:
 
@@ -19,7 +19,7 @@ To install the app:
 Android 10 or newer is recommended.
 
 To check that your download is the original file, compare its SHA-256:
-`a6f9376c76e609682b07f5e757827a2f1ac359c0a63b025495aadacc595ad799`
+`9c11f43bdae91b9c3d2124e9f638eda0f7c1bdbb43c432f6ba3c1f6b1e23b044`
 
 ## How to use it
 
