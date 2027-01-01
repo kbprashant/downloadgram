@@ -73,7 +73,7 @@ lib/
   services/        Instagram requests, page parsing, login session, saving, gallery, sharing
   providers/       App state (Riverpod)
   screens/         Home (download and gallery tabs), media viewer, login
-  widgets/         Glass surface, tab bar, message card, dialog, media tile
+  widgets/         Glass surface, tab bar, message card, buttons, dialog, media tile
 ```
 
 ### How it works

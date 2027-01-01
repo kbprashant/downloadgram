@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/media_post.dart';
 import '../providers/providers.dart';
-import '../theme.dart';
+import 'gradient_button.dart';
 
 /// A thumbnail with its own download button.
 class MediaTile extends StatelessWidget {
@@ -66,25 +66,19 @@ class _DownloadButton extends ConsumerWidget {
     return Semantics(
       label: label,
       button: true,
-      child: CupertinoButton(
-        padding: EdgeInsets.zero,
-        minimumSize: const Size.square(44),
-        borderRadius: BorderRadius.circular(22),
+      child: GradientButton(
         color: switch (status) {
           DownloadStatus.saved => CupertinoColors.systemGreen,
           DownloadStatus.failed => CupertinoColors.systemRed,
-          _ => AppColors.accent,
+          _ => null,
         },
         onPressed: ref.read(downloadProvider(item).notifier).start,
         child: icon == null
             ? Text(
                 '${(progress * 100).round()}%',
-                style: const TextStyle(
-                  color: CupertinoColors.white,
-                  fontSize: 12,
-                ),
+                style: const TextStyle(fontSize: 12),
               )
-            : Icon(icon, color: CupertinoColors.white, size: 22),
+            : Icon(icon),
       ),
     );
   }

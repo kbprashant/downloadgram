@@ -3,6 +3,8 @@ import 'package:photo_manager/photo_manager.dart';
 import 'package:photo_manager_image_provider/photo_manager_image_provider.dart';
 import 'package:video_player/video_player.dart';
 
+import '../theme.dart';
+
 /// Shows one saved photo or video on the whole screen.
 class ViewerScreen extends StatelessWidget {
   const ViewerScreen({super.key, required this.asset});
@@ -112,6 +114,9 @@ class _VideoViewState extends State<_VideoView> {
             child: VideoProgressIndicator(
               controller,
               allowScrubbing: true,
+              colors: VideoProgressColors(
+                playedColor: AppColors.accent.darkColor,
+              ),
               padding: const EdgeInsets.symmetric(vertical: 20),
             ),
           ),

@@ -6,6 +6,7 @@ import '../providers/providers.dart';
 import '../services/instagram_api.dart';
 import '../theme.dart';
 import '../widgets/glass.dart';
+import '../widgets/gradient_button.dart';
 import '../widgets/media_tile.dart';
 import '../widgets/message_card.dart';
 
@@ -29,8 +30,9 @@ class DownloadTab extends ConsumerWidget {
           ? error.message
           : 'Something went wrong. Please try again.',
       action: error is InstagramException && error.needsLogin
-          ? CupertinoButton.filled(
+          ? GradientButton(
               onPressed: onLogIn,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.large),
               child: const Text('Log in to Instagram'),
             )
           : null,
@@ -155,10 +157,7 @@ class LinkBar extends ConsumerWidget {
                 onSubmitted: (_) => onSubmit(),
               ),
             ),
-            CupertinoButton.filled(
-              padding: EdgeInsets.zero,
-              minimumSize: const Size.square(44),
-              borderRadius: BorderRadius.circular(22),
+            GradientButton(
               onPressed: isLoading ? null : onSubmit,
               child: const Icon(
                 CupertinoIcons.arrow_right,

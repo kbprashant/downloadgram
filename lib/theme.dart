@@ -1,18 +1,38 @@
 import 'package:flutter/cupertino.dart';
 
-/// Every colour switches automatically between light and dark mode.
-/// Use `AppColors.x.resolveFrom(context)` when painting by hand.
+/// The palette of the app icon: orange, pink and violet.
+///
+/// Most colours switch automatically between light and dark mode. Use
+/// `AppColors.x.resolveFrom(context)` when painting by hand.
 abstract final class AppColors {
-  static const accent = CupertinoColors.systemBlue;
+  /// Links, selected tabs and icons.
+  static const accent = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFD01C65),
+    darkColor: Color(0xFFFF6FA3),
+  );
 
-  static const backgroundTop = CupertinoDynamicColor.withBrightness(
-    color: Color(0xFFCFE3FF),
-    darkColor: Color(0xFF14233F),
+  /// Main buttons.
+  static const brandGradient = LinearGradient(
+    begin: Alignment.bottomLeft,
+    end: Alignment.topRight,
+    colors: [Color(0xFFFF7A2F), Color(0xFFF5317F), Color(0xFF8F3FE0)],
   );
-  static const backgroundBottom = CupertinoDynamicColor.withBrightness(
-    color: Color(0xFFE9DDFB),
-    darkColor: Color(0xFF0B0B14),
-  );
+
+  /// The screen background, from the bottom left to the top right.
+  static const background = [
+    CupertinoDynamicColor.withBrightness(
+      color: Color(0xFFFFE6CC),
+      darkColor: Color(0xFF32160F),
+    ),
+    CupertinoDynamicColor.withBrightness(
+      color: Color(0xFFFFDFEA),
+      darkColor: Color(0xFF1C0C1B),
+    ),
+    CupertinoDynamicColor.withBrightness(
+      color: Color(0xFFE8DCFF),
+      darkColor: Color(0xFF26124A),
+    ),
+  ];
 
   static const glassFill = CupertinoDynamicColor.withBrightness(
     color: Color(0x80FFFFFF),

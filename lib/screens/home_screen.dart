@@ -123,11 +123,10 @@ class _Background extends StatelessWidget {
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
+        begin: Alignment.bottomLeft,
+        end: Alignment.topRight,
         colors: [
-          AppColors.backgroundTop.resolveFrom(context),
-          AppColors.backgroundBottom.resolveFrom(context),
+          for (final color in AppColors.background) color.resolveFrom(context),
         ],
       ),
     ),
